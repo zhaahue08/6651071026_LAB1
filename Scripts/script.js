@@ -51,6 +51,12 @@ const ph = name => 'data:image/svg+xml;utf8,' + encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#FFF8EF"/><rect x="105" y="50" width="90" height="200" rx="18" fill="#E3EBD9" stroke="#455B3E" stroke-width="4"/><text x="150" y="160" font-family="Georgia" font-size="16" text-anchor="middle" fill="#455B3E">${esc(name).slice(0, 14)}</text></svg>`);
 
 const PHOTOS = {  // Tên sản phẩm (đúng như trong RAW) : tên file ảnh trong Images/products/
+  "Huda Ice Blast": "huda-ice-blast.png",
+  "Strongbow (cider táo, không phải bia)": "strongbow.png",
+  "Hanoi Bold": "hanoi-bold.png",
+  "Hanoi Light": "hanoi-light.png",
+  "Saigon Gold": "saigon-gold.png",
+  "333 Pilsner": "333-pilsner.png",
   "Heineken Original": "heineken-original.png",
   "Heineken Silver": "heineken-silver.png",
   "Heineken 0.0": "heineken-0-0.png",
@@ -87,10 +93,13 @@ const PHOTOS = {  // Tên sản phẩm (đúng như trong RAW) : tên file ảnh
   "Bia Hạ Long": "bia-ha-long.png"
 };
 
+// Giá bán lẻ tham khảo 1 lon/chai (nghìn đồng), theo đúng thứ tự trong RAW
+const PRICES = [21,20,19,16,18.8,12,13,11,12,12,13,16,17,27,14,15,11,13,16,15,15,19,12,14,13,14,11,21,17,18,20,17,41,27,19,18,12,12,11,18];
+
 const products = RAW.split('\n').map((line, i) => {
   const [name, brand, category] = line.split('|');
   return {id: i + 1, name, brand, category, origin: null, packaging: null, volume: null, alcohol: null,
-    price: 15000 + (i % 7) * 3000,            // giá MINH HỌA
+    price: PRICES[i] * 1000,
     image: 'Images/products/' + (PHOTOS[name] || 'p' + String(i + 1).padStart(2, '0') + '.svg'),  // chưa có ảnh thật thì dùng ảnh minh họa
     description: `${name} thuộc nhóm ${CATS[category].toLowerCase()}.`,
     featured: i % 6 === 0};
